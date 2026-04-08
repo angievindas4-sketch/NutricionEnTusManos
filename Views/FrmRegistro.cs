@@ -3,7 +3,6 @@ using NutricionEnTusManos.Services;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 namespace NutricionEnTusManos.Views
 {
@@ -18,7 +17,7 @@ namespace NutricionEnTusManos.Views
         {
             try
             {
-                // 1. VALIDACIÓN: Que no falte información básica
+                // Validación de integridad: Asegura que los campos mandatorios no estén vacíos
                 if (string.IsNullOrWhiteSpace(txtNuevoUsuario.Text) ||
                     string.IsNullOrWhiteSpace(txtNuevaPassword.Text) ||
                     string.IsNullOrWhiteSpace(cmbSexo.Text) ||
@@ -27,7 +26,8 @@ namespace NutricionEnTusManos.Views
                     MessageBox.Show("Por favor, complete todos los campos.", "Campos Faltantes", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                // 2. CREACIÓN DEL OBJETO
+
+                // Instanciación y mapeo del objeto Usuario con los datos capturados en la UI
                 Usuario nuevoUsuario = new Usuario
                 {
                     Cuenta = txtNuevoUsuario.Text.Trim(),
@@ -37,18 +37,18 @@ namespace NutricionEnTusManos.Views
                     Altura = double.Parse(txtAltura.Text),
                     Edad = int.Parse(txtEdad.Text),
 
-                    // Agregamos el ? antes del ToString para quitar las advertencias verdes
+                    // Conversión de selecciones de la interfaz a tipos enumerados (Enums)
                     Sexo = (Genero)Enum.Parse(typeof(Genero), cmbSexo.SelectedItem?.ToString() ?? "Femenino"),
                     Objetivo = (ObjetivoNutricional)Enum.Parse(typeof(ObjetivoNutricional), cmbObjetivo.SelectedItem?.ToString() ?? "Mantener"),
                     Actividad = (NivelActividad)Enum.Parse(typeof(NivelActividad), cmbActividad.SelectedItem?.ToString() ?? "Moderado"),
                     TipoDieta = cmbDieta.SelectedItem?.ToString() ?? "Equilibrada"
                 };
 
-                // 3. GUARDADO: Usamos el servicio de archivos
+                // Invocación del servicio de archivos para persistir el nuevo registro en el CSV
                 FileService servicio = new FileService();
                 servicio.GuardarUsuario(nuevoUsuario);
 
-                // 4. CÁLCULOS INMEDIATOS (POO)
+                // Ejecución de lógica de negocio encapsulada en el modelo (Cálculo de métricas)
                 double imc = nuevoUsuario.CalcularIMC();
                 string estado = nuevoUsuario.ObtenerEstadoSalud();
 
@@ -59,6 +59,7 @@ namespace NutricionEnTusManos.Views
             }
             catch (FormatException)
             {
+                // Manejo de excepciones para entradas numéricas inválidas
                 MessageBox.Show("Asegúrese de que Edad, Peso y Altura sean números válidos.", "Error de Formato", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (Exception)
@@ -67,31 +68,28 @@ namespace NutricionEnTusManos.Views
             }
         }
 
-        // Evento para el checkbox de mostrar contraseña
         private void chkMostrar_CheckedChanged(object sender, EventArgs e)
         {
-            // Si está marcado, quitamos los puntitos (carácter nulo \0)
-            // Si no está marcado, le ponemos el puntito del sistema
+            // Control dinámico de la visibilidad de caracteres en el campo de contraseña
             if (chkMostrar.Checked)
             {
                 txtNuevaPassword.UseSystemPasswordChar = false;
-                txtNuevaPassword.PasswordChar = '\0';
+                txtNuevaPassword.PasswordChar = '\0'; // Revela el texto plano
             }
             else
             {
-                txtNuevaPassword.UseSystemPasswordChar = true;
+                txtNuevaPassword.UseSystemPasswordChar = true; // Encripta visualmente la entrada
             }
         }
 
         private void FrmRegistro_Load(object sender, EventArgs e)
         {
+            // Carga dinámica de los Enums definidos en el modelo hacia los ComboBoxes
             cmbSexo.DataSource = Enum.GetValues(typeof(Genero));
             cmbObjetivo.DataSource = Enum.GetValues(typeof(ObjetivoNutricional));
             cmbActividad.DataSource = Enum.GetValues(typeof(NivelActividad));
 
-            //cmbDieta.Items.AddRange(new string[] { "Equilibrada", "Keto", "Vegana" });
-
-            // Cambiamos 0 por -1 para que aparezcan vacíos al inicio
+            // Reinicio de índices para evitar pre-selecciones automáticas al cargar el formulario
             cmbSexo.SelectedIndex = -1;
             cmbObjetivo.SelectedIndex = -1;
             cmbActividad.SelectedIndex = -1;

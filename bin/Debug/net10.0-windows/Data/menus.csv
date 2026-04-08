@@ -1,5 +1,8 @@
 Usuario,Fecha,Tiempo,Alimento,Kcal,Prot,Carb,Grasa,Cant
-Noelia,2026-04-07,Almuerzo,Frijoles Negros,132,8.9,23.7,0.5,100
-Noelia,2026-04-07,Almuerzo,Pechuga de Pavo,135,29,0,1,100
-Noelia,2026-04-07,Almuerzo,Tomate,18,0.9,3.9,0.2,100
-Noelia,2026-04-07,Almuerzo,Sandia,30,0.6,7.5,0.2,100
+David,2026-04-07,Desayuno,Huevo,310,26,2.2,22,2
+David,2026-04-07,Almuerzo,Pechuga de Pollo,165,31,0,3.6,100
+David,2026-04-07,Almuerzo,Espinaca,57.5,7.25,9,1,250
+David,2026-04-07,Almuerzo,Chocolate Negro,1495,19.5,115,107.5,250
+David,2026-04-07,Cena,Nueces,6540,150,140,650,1000
+David,2026-04-07,Merienda AM,Zanahoria,0.41,0.01,0.1,0,1
+David,2026-04-07,Merienda PM,Zanahoria,0.41,0.01,0.1,0,1

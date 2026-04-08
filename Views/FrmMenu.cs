@@ -5,10 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 using NutricionEnTusManos.Models;
 using NutricionEnTusManos.Services;
 
@@ -16,9 +13,13 @@ namespace NutricionEnTusManos.Views
 {
     public partial class FrmMenu : Form
     {
+        // Instancia del servicio para el manejo de persistencia de archivos CSV
         private FileService _fileService = new FileService();
+        // Almacena la información del perfil que inició sesión
         private Usuario _usuarioActual;
+        // Catálogo completo de alimentos disponibles en el sistema
         private List<Alimento> _listaAlimentos = new List<Alimento>();
+        // Colección de registros de consumo realizados durante la sesión actual
         private List<MenuDiario> _menuDelDia = new List<MenuDiario>();
 
         public FrmMenu(Usuario usuario)
@@ -29,29 +30,31 @@ namespace NutricionEnTusManos.Views
 
         private void FrmMenu_Load(object sender, EventArgs e)
         {
-            // Cargar los 50 alimentos del CSV al ComboBox
+            // Carga de datos desde el archivo al control ComboBox de alimentos
             _listaAlimentos = _fileService.CargarAlimentos();
             cmbAlimentos.DataSource = _listaAlimentos;
-            cmbAlimentos.DisplayMember = "InfoResumida"; // Muestra "Nombre (Kcal)"
+            cmbAlimentos.DisplayMember = "InfoResumida";
 
-            // Seleccionar el primer tiempo de comida por defecto
+            // Establece el primer tiempo de comida como opción predeterminada
             if (cmbTiempos.Items.Count > 0) cmbTiempos.SelectedIndex = 0;
 
-            // Cargar lo que el usuario ya comió hoy (si existe)
+            // Recupera los registros previos del usuario desde el almacenamiento
             _menuDelDia = _fileService.CargarMenusUsuario(_usuarioActual.Cuenta);
             ActualizarInterfaz();
         }
 
         private void btnAgregar_Click(object sender, EventArgs e)
         {
+            // Valida que exista una selección válida antes de procesar
             if (cmbAlimentos.SelectedItem == null) return;
 
             var alimento = (Alimento)cmbAlimentos.SelectedItem;
             double cant = (double)numCantidad.Value;
 
-            // Cálculo proporcional: la base de los datos es por 100g
+            // Determina la proporción nutricional basada en la unidad de medida
             double factor = (alimento.UnidadMedida == "Unidad") ? cant : cant / 100.0;
 
+            // Creación del objeto con los valores nutricionales calculados
             var nuevoRegistro = new MenuDiario
             {
                 UsuarioCuenta = _usuarioActual.Cuenta,
@@ -65,7 +68,7 @@ namespace NutricionEnTusManos.Views
                 Cantidad = cant
             };
 
-            // Guardar en memoria y en el archivo CSV
+            // Agrega el registro a la lista en memoria y lo escribe en el archivo físico
             _menuDelDia.Add(nuevoRegistro);
             _fileService.GuardarMenu(nuevoRegistro);
 
@@ -74,14 +77,14 @@ namespace NutricionEnTusManos.Views
 
         private void ActualizarInterfaz()
         {
-            // Refrescar tabla
+            // Actualiza el origen de datos del DataGridView para mostrar cambios
             dgvMenu.DataSource = null;
             dgvMenu.DataSource = _menuDelDia;
 
-            // Formatear la tabla (Opcional para que se vea limpio)
+            // Oculta columnas técnicas que no son relevantes para el usuario final
             if (dgvMenu.Columns["UsuarioCuenta"] != null) dgvMenu.Columns["UsuarioCuenta"].Visible = false;
 
-            // Sumar totales y mostrar en los Labels
+            // Ejecuta sumatorias mediante LINQ para actualizar los indicadores de totales
             lblTotalKcal.Text = $"Total Calorías: {_menuDelDia.Sum(x => x.Calorias):N2}";
             lblTotalProt.Text = $"Proteínas: {_menuDelDia.Sum(x => x.Proteinas):N2}g";
             lblTotalCarb.Text = $"Carbohidratos: {_menuDelDia.Sum(x => x.Carbohidratos):N2}g";
@@ -90,18 +93,19 @@ namespace NutricionEnTusManos.Views
 
         private void btnEliminar_Click(object sender, EventArgs e)
         {
+            // Verifica que haya una fila seleccionada en la tabla
             if (dgvMenu.CurrentRow != null)
             {
-                // 1. Obtenemos el objeto que está en la fila seleccionada
+                // Extrae el objeto MenuDiario vinculado a la fila actual
                 var itemAEliminar = (MenuDiario)dgvMenu.CurrentRow.DataBoundItem;
 
-                // 2. Lo quitamos de la lista
+                // Remueve el elemento de la colección principal
                 _menuDelDia.Remove(itemAEliminar);
 
-                // 3. Guardamos la lista actualizada en el archivo (Sobreescribiendo)
+                // Sobrescribe el archivo de datos con la lista ya actualizada
                 _fileService.GuardarTodosLosMenus(_menuDelDia);
 
-                // 4. Refrescamos la pantalla
+                // Refresca la UI y notifica la confirmación del proceso
                 ActualizarInterfaz();
                 MessageBox.Show("Alimento eliminado del menú.");
             }

@@ -31,4 +31,10 @@
     <Folder Include="Data\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="bin\Debug\net10.0-windows\Data\menus.csv" />
+    <None Include="bin\Debug\net10.0-windows\Data\productos.csv" />
+    <None Include="bin\Debug\net10.0-windows\Data\usuarios.csv" />
+  </ItemGroup>
+
 </Project>

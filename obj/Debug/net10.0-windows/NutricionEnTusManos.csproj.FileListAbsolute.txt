@@ -18,3 +18,4 @@ C:\Users\angie\OneDrive\Documentos\UNIVERSIDAD - CUATRI I - 2026\TECNICAS DE PRO
 C:\Users\angie\OneDrive\Documentos\UNIVERSIDAD - CUATRI I - 2026\TECNICAS DE PROGRAMACION\NutricionEnTusManos\NutricionEnTusManos\NutricionEnTusManos\obj\Debug\net10.0-windows\NutricionEnTusManos.genruntimeconfig.cache
 C:\Users\angie\OneDrive\Documentos\UNIVERSIDAD - CUATRI I - 2026\TECNICAS DE PROGRAMACION\NutricionEnTusManos\NutricionEnTusManos\NutricionEnTusManos\obj\Debug\net10.0-windows\ref\NutricionEnTusManos.dll
 C:\Users\angie\OneDrive\Documentos\UNIVERSIDAD - CUATRI I - 2026\TECNICAS DE PROGRAMACION\NutricionEnTusManos\NutricionEnTusManos\NutricionEnTusManos\obj\Debug\net10.0-windows\NutricionEnTusManos.Views.FrmMenu.resources
+C:\Users\angie\OneDrive\Documentos\UNIVERSIDAD - CUATRI I - 2026\TECNICAS DE PROGRAMACION\NutricionEnTusManos\NutricionEnTusManos\NutricionEnTusManos\obj\Debug\net10.0-windows\NutricionEnTusManos.sourcelink.json

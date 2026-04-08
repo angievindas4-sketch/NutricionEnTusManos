@@ -64,7 +64,7 @@
             // 
             lblPeso.AutoSize = true;
             lblPeso.Font = new Font("Microsoft YaHei", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPeso.Location = new Point(153, 36);
+            lblPeso.Location = new Point(200, 36);
             lblPeso.Name = "lblPeso";
             lblPeso.Size = new Size(88, 31);
             lblPeso.TabIndex = 1;
@@ -74,7 +74,7 @@
             // 
             lblAltura.AutoSize = true;
             lblAltura.Font = new Font("Microsoft YaHei", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblAltura.Location = new Point(153, 93);
+            lblAltura.Location = new Point(206, 99);
             lblAltura.Name = "lblAltura";
             lblAltura.Size = new Size(82, 31);
             lblAltura.TabIndex = 2;
@@ -84,7 +84,7 @@
             // 
             lblIMC.AutoSize = true;
             lblIMC.Font = new Font("Microsoft YaHei", 36F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblIMC.Location = new Point(115, 148);
+            lblIMC.Location = new Point(139, 148);
             lblIMC.Name = "lblIMC";
             lblIMC.Size = new Size(193, 96);
             lblIMC.TabIndex = 3;
@@ -94,7 +94,7 @@
             // 
             lblEstadoFisico.AutoSize = true;
             lblEstadoFisico.Font = new Font("Microsoft YaHei", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblEstadoFisico.Location = new Point(30, 263);
+            lblEstadoFisico.Location = new Point(50, 263);
             lblEstadoFisico.Name = "lblEstadoFisico";
             lblEstadoFisico.Size = new Size(238, 31);
             lblEstadoFisico.TabIndex = 4;
@@ -123,7 +123,7 @@
             panel2.Font = new Font("Microsoft YaHei", 9F);
             panel2.Location = new Point(12, 327);
             panel2.Name = "panel2";
-            panel2.Size = new Size(439, 311);
+            panel2.Size = new Size(496, 311);
             panel2.TabIndex = 8;
             // 
             // panelMacros
@@ -133,7 +133,7 @@
             panelMacros.Controls.Add(lblCarbohidratos);
             panelMacros.Controls.Add(lblProteinas);
             panelMacros.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            panelMacros.Location = new Point(601, 61);
+            panelMacros.Location = new Point(753, 52);
             panelMacros.Name = "panelMacros";
             panelMacros.Size = new Size(379, 213);
             panelMacros.TabIndex = 9;
@@ -170,7 +170,7 @@
             btnAbrirMenu.BackColor = Color.RosyBrown;
             btnAbrirMenu.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnAbrirMenu.ForeColor = SystemColors.ButtonHighlight;
-            btnAbrirMenu.Location = new Point(603, 536);
+            btnAbrirMenu.Location = new Point(771, 519);
             btnAbrirMenu.Name = "btnAbrirMenu";
             btnAbrirMenu.Size = new Size(327, 102);
             btnAbrirMenu.TabIndex = 10;
@@ -183,16 +183,16 @@
             panel3.BackColor = Color.MistyRose;
             panel3.Controls.Add(label1);
             panel3.Controls.Add(lblKcalObjetivo);
-            panel3.Location = new Point(475, 315);
+            panel3.Location = new Point(581, 306);
             panel3.Name = "panel3";
-            panel3.Size = new Size(551, 170);
+            panel3.Size = new Size(708, 170);
             panel3.TabIndex = 11;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft YaHei", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(165, 22);
+            label1.Location = new Point(165, 16);
             label1.Name = "label1";
             label1.Size = new Size(233, 27);
             label1.TabIndex = 1;
@@ -202,11 +202,11 @@
             // 
             lblKcalObjetivo.AutoSize = true;
             lblKcalObjetivo.Font = new Font("Microsoft YaHei", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblKcalObjetivo.Location = new Point(211, 66);
+            lblKcalObjetivo.Location = new Point(37, 84);
             lblKcalObjetivo.Name = "lblKcalObjetivo";
-            lblKcalObjetivo.Size = new Size(244, 94);
+            lblKcalObjetivo.Size = new Size(456, 47);
             lblKcalObjetivo.TabIndex = 0;
-            lblKcalObjetivo.Text = " Meta Diaria\r\n de Calorías";
+            lblKcalObjetivo.Text = " Meta Diaria de Calorías";
             lblKcalObjetivo.TextAlign = ContentAlignment.TopCenter;
             lblKcalObjetivo.Click += lblKcalObjetivo_Click;
             // 
@@ -225,7 +225,7 @@
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(1074, 675);
+            ClientSize = new Size(1301, 675);
             Controls.Add(lblRecomendacion);
             Controls.Add(panel3);
             Controls.Add(btnAbrirMenu);

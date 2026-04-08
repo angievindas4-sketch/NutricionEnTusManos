@@ -3,14 +3,15 @@ namespace NutricionEnTusManos
     internal static class Program
     {
         /// <summary>
-        ///  The main entry point for the application.
+        /// Punto de entrada principal para el inicio de la aplicación.
         /// </summary>
-        [STAThread]
+        [STAThread] // Indica que el modelo de subprocesamiento de la aplicación es Single-Threaded Apartment
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
+            // Inicialización de las configuraciones de entorno y renderizado de la aplicación
             ApplicationConfiguration.Initialize();
+
+            // Lanzamiento del ciclo de vida de la aplicación iniciando con el formulario de Login
             Application.Run(new NutricionEnTusManos.Views.FrmLogin());
         }
     }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NutricionEnTusManos")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4da1cc8495641ad2d70c7311f799c3049dc88b84")]
 [assembly: System.Reflection.AssemblyProductAttribute("NutricionEnTusManos")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NutricionEnTusManos")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
