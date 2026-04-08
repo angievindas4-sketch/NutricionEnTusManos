@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="NutricionEnTusManos.Controllers.LoginController" Collapsed="true">
+    <Position X="0.5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAICAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Controllers\LoginController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NutricionEnTusManos.Models.Alimento" Collapsed="true">
+    <Position X="2.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgACAAAABAAAAACAAAAAggAAAAAAAACAAAAABAAAAAA=</HashCode>
+      <FileName>Models\Alimento.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NutricionEnTusManos.Models.MenuDiario" Collapsed="true">
+    <Position X="5.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAEABAAAAgEAAAAAAAAAAACAAACAAAAABAAAgAA=</HashCode>
+      <FileName>Models\MenuDiario.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NutricionEnTusManos.Models.Usuario" Collapsed="true">
+    <Position X="0.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAACAAAAAFAAAAIgAAQgBACAAAAAwCCAAAAAgAAAEA=</HashCode>
+      <FileName>Models\Usuario.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NutricionEnTusManos.Services.FileService" Collapsed="true">
+    <Position X="2.75" Y="2" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAIAAgEAAAAAAAAAAQAAAQAAAAQCAAAAAAAAAQAICCA=</HashCode>
+      <FileName>Services\FileService.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NutricionEnTusManos.Views.FrmDashboard" Collapsed="true">
+    <Position X="6.5" Y="0.5" Width="2" />
+    <Members>
+      <Method Name="button1_Click" Hidden="true" />
+      <Method Name="Dispose" Hidden="true" />
+      <Method Name="FrmDashboard" Hidden="true" />
+      <Method Name="FrmDashboard_Load" Hidden="true" />
+      <Method Name="InitializeComponent" Hidden="true" />
+      <Field Name="label1" Hidden="true" />
+      <Method Name="label5_Click" Hidden="true" />
+      <Field Name="panel1" Hidden="true" />
+      <Method Name="panel1_Paint" Hidden="true" />
+      <Field Name="panel2" Hidden="true" />
+      <Field Name="panel3" Hidden="true" />
+      <Field Name="pictureBox1" Hidden="true" />
+      <Method Name="pictureBox1_Click" Hidden="true" />
+      <Field Name="tabControl1" Hidden="true" />
+      <Field Name="tabPage1" Hidden="true" />
+      <Field Name="tabPage2" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>AlCAIAQASTABIRAAAAGAAAAOAQgQAAEAAEAAgQJBBAQ=</HashCode>
+      <FileName>Views\FrmDashboard.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NutricionEnTusManos.Views.FrmLogin" Collapsed="true">
+    <Position X="0.5" Y="0.5" Width="1.75" />
+    <Members>
+      <Field Name="components" Hidden="true" />
+      <Method Name="Dispose" Hidden="true" />
+      <Method Name="InitializeComponent" Hidden="true" />
+      <Field Name="linkLabel1" Hidden="true" />
+      <Method Name="linkLabel1_LinkClicked" Hidden="true" />
+      <Field Name="panel1" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>IAgAAAAAACAAAQgAgASAAAACAQAoAEAAAAAAAQAAAAA=</HashCode>
+      <FileName>Views\FrmLogin.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NutricionEnTusManos.Views.FrmMenu" Collapsed="true">
+    <Position X="4.5" Y="0.5" Width="1.75" />
+    <Members>
+      <Field Name="_fileService" Hidden="true" />
+      <Method Name="ActualizarInterfaz" Hidden="true" />
+      <Field Name="components" Hidden="true" />
+      <Method Name="Dispose" Hidden="true" />
+      <Method Name="InitializeComponent" Hidden="true" />
+      <Field Name="label1" Hidden="true" />
+      <Field Name="label2" Hidden="true" />
+      <Field Name="label3" Hidden="true" />
+      <Field Name="label4" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>EAAAAQAAICCAIBAAJACAAAACCAFAAQEAABIAAQABAJA=</HashCode>
+      <FileName>Views\FrmMenu.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NutricionEnTusManos.Views.FrmRegistro" Collapsed="true">
+    <Position X="2.5" Y="0.5" Width="1.75" />
+    <Members>
+      <Field Name="components" Hidden="true" />
+      <Method Name="Dispose" Hidden="true" />
+      <Method Name="InitializeComponent" Hidden="true" />
+      <Field Name="label1" Hidden="true" />
+      <Field Name="label2" Hidden="true" />
+      <Field Name="label3" Hidden="true" />
+      <Field Name="label4" Hidden="true" />
+      <Field Name="panel1" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>AAAAAFAAECABCBAAAACBEgECQgCgAAAAAIhIAQAAAAQ=</HashCode>
+      <FileName>Views\FrmRegistro.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Enum Name="NutricionEnTusManos.Models.ObjetivoNutricional">
+    <Position X="4.5" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAgAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
+      <FileName>Models\Usuario.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="NutricionEnTusManos.Models.NivelActividad">
+    <Position X="2.5" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAgAAAAAAAAgAA=</HashCode>
+      <FileName>Models\Usuario.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="NutricionEnTusManos.Models.Genero">
+    <Position X="0.5" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAgAAA=</HashCode>
+      <FileName>Models\Usuario.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

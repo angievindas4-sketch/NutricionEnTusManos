@@ -1,8 +1,11 @@
 Usuario,Fecha,Tiempo,Alimento,Kcal,Prot,Carb,Grasa,Cant
-David,2026-04-07,Desayuno,Huevo,310,26,2.2,22,2
-David,2026-04-07,Almuerzo,Pechuga de Pollo,165,31,0,3.6,100
-David,2026-04-07,Almuerzo,Espinaca,57.5,7.25,9,1,250
-David,2026-04-07,Almuerzo,Chocolate Negro,1495,19.5,115,107.5,250
-David,2026-04-07,Cena,Nueces,6540,150,140,650,1000
-David,2026-04-07,Merienda AM,Zanahoria,0.41,0.01,0.1,0,1
-David,2026-04-07,Merienda PM,Zanahoria,0.41,0.01,0.1,0,1
+Angie,2026-04-08,Desayuno,Pechuga de Pollo,165,31,0,3.6,100
+Angie,2026-04-08,Merienda AM,Pechuga de Pollo,165,31,0,3.6,100
+Angie,2026-04-08,Almuerzo,Pechuga de Pollo,165,31,0,3.6,100
+Angie,2026-04-08,Merienda PM,Pechuga de Pollo,165,31,0,3.6,100
+Angie,2026-04-08,Cena,Pechuga de Pollo,165,31,0,3.6,100
+Angie,2026-04-08,Desayuno,Mantequilla de Mani,588,25,20,50,100
+Angie,2026-04-08,Merienda AM,Miel de Abeja,912,0.9,246,0,300
+Angie,2026-04-08,Almuerzo,Maiz dulce,86,3.2,19,1.2,100
+Angie,2026-04-08,Almuerzo,Carne de Res magra,250,26,0,15,100
+Angie,2026-04-08,Cena,Pan Integral,988,36,164,12,400
