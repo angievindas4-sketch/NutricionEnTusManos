@@ -54,7 +54,7 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.BackColor = Color.RosyBrown;
+            btnGuardar.BackColor = Color.LightCoral;
             btnGuardar.Font = new Font("Microsoft YaHei", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnGuardar.Location = new Point(746, 48);
             btnGuardar.Margin = new Padding(4, 3, 4, 3);

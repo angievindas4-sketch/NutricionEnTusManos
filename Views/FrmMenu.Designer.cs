@@ -42,6 +42,9 @@
             label3 = new Label();
             label4 = new Label();
             btnEliminar = new Button();
+            btnEditar = new Button();
+            btnVerHistorial = new Button();
+            dtpFechaMenu = new DateTimePicker();
             ((System.ComponentModel.ISupportInitialize)numCantidad).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvMenu).BeginInit();
             SuspendLayout();
@@ -81,10 +84,10 @@
             // 
             btnAgregar.BackColor = Color.LightCoral;
             btnAgregar.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAgregar.Location = new Point(60, 378);
+            btnAgregar.Location = new Point(51, 384);
             btnAgregar.Margin = new Padding(4, 3, 4, 3);
             btnAgregar.Name = "btnAgregar";
-            btnAgregar.Size = new Size(244, 84);
+            btnAgregar.Size = new Size(259, 88);
             btnAgregar.TabIndex = 3;
             btnAgregar.Text = "Agregar al Menu";
             btnAgregar.UseVisualStyleBackColor = false;
@@ -92,51 +95,60 @@
             // 
             // dgvMenu
             // 
+            dgvMenu.BackgroundColor = Color.LightCoral;
             dgvMenu.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvMenu.Location = new Point(395, 83);
+            dgvMenu.Location = new Point(437, 83);
             dgvMenu.Margin = new Padding(4, 3, 4, 3);
             dgvMenu.Name = "dgvMenu";
             dgvMenu.RowHeadersWidth = 62;
-            dgvMenu.Size = new Size(1100, 486);
+            dgvMenu.Size = new Size(1058, 486);
             dgvMenu.TabIndex = 4;
             // 
             // lblTotalKcal
             // 
             lblTotalKcal.AutoSize = true;
-            lblTotalKcal.Location = new Point(395, 609);
+            lblTotalKcal.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold);
+            lblTotalKcal.ForeColor = Color.Tomato;
+            lblTotalKcal.Location = new Point(449, 638);
             lblTotalKcal.Margin = new Padding(4, 0, 4, 0);
             lblTotalKcal.Name = "lblTotalKcal";
-            lblTotalKcal.Size = new Size(133, 25);
+            lblTotalKcal.Size = new Size(150, 27);
             lblTotalKcal.TabIndex = 5;
             lblTotalKcal.Text = "Total Calorias";
             // 
             // lblTotalProt
             // 
             lblTotalProt.AutoSize = true;
-            lblTotalProt.Location = new Point(679, 609);
+            lblTotalProt.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold);
+            lblTotalProt.ForeColor = Color.Tomato;
+            lblTotalProt.Location = new Point(791, 638);
             lblTotalProt.Margin = new Padding(4, 0, 4, 0);
             lblTotalProt.Name = "lblTotalProt";
-            lblTotalProt.Size = new Size(147, 25);
+            lblTotalProt.Size = new Size(165, 27);
             lblTotalProt.TabIndex = 6;
             lblTotalProt.Text = "Total Proteinas";
             // 
             // lblTotalCarb
             // 
             lblTotalCarb.AutoSize = true;
-            lblTotalCarb.Location = new Point(950, 609);
+            lblTotalCarb.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold);
+            lblTotalCarb.ForeColor = Color.Tomato;
+            lblTotalCarb.Location = new Point(1098, 638);
             lblTotalCarb.Margin = new Padding(4, 0, 4, 0);
             lblTotalCarb.Name = "lblTotalCarb";
-            lblTotalCarb.Size = new Size(191, 25);
+            lblTotalCarb.Size = new Size(212, 27);
             lblTotalCarb.TabIndex = 7;
             lblTotalCarb.Text = "Total Carbohidratos";
             // 
             // lblTotalGrasa
             // 
             lblTotalGrasa.AutoSize = true;
-            lblTotalGrasa.Location = new Point(1298, 609);
+            lblTotalGrasa.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold);
+            lblTotalGrasa.ForeColor = Color.Tomato;
+            lblTotalGrasa.Location = new Point(1412, 638);
             lblTotalGrasa.Margin = new Padding(4, 0, 4, 0);
             lblTotalGrasa.Name = "lblTotalGrasa";
-            lblTotalGrasa.Size = new Size(122, 25);
+            lblTotalGrasa.Size = new Size(137, 27);
             lblTotalGrasa.TabIndex = 8;
             lblTotalGrasa.Text = "Total Grasas";
             // 
@@ -186,19 +198,54 @@
             // 
             btnEliminar.BackColor = Color.IndianRed;
             btnEliminar.ForeColor = SystemColors.ButtonHighlight;
-            btnEliminar.Location = new Point(88, 490);
+            btnEliminar.Location = new Point(102, 638);
             btnEliminar.Name = "btnEliminar";
-            btnEliminar.Size = new Size(194, 34);
+            btnEliminar.Size = new Size(208, 59);
             btnEliminar.TabIndex = 13;
             btnEliminar.Text = "Eliminar Alimento";
             btnEliminar.UseVisualStyleBackColor = false;
             btnEliminar.Click += btnEliminar_Click;
             // 
+            // btnEditar
+            // 
+            btnEditar.BackColor = Color.IndianRed;
+            btnEditar.ForeColor = Color.White;
+            btnEditar.Location = new Point(102, 734);
+            btnEditar.Name = "btnEditar";
+            btnEditar.Size = new Size(208, 60);
+            btnEditar.TabIndex = 14;
+            btnEditar.Text = "Editar Registro";
+            btnEditar.TextImageRelation = TextImageRelation.TextAboveImage;
+            btnEditar.UseVisualStyleBackColor = false;
+            btnEditar.Click += btnEditar_Click;
+            // 
+            // btnVerHistorial
+            // 
+            btnVerHistorial.BackColor = Color.IndianRed;
+            btnVerHistorial.ForeColor = Color.White;
+            btnVerHistorial.Location = new Point(855, 728);
+            btnVerHistorial.Name = "btnVerHistorial";
+            btnVerHistorial.Size = new Size(295, 73);
+            btnVerHistorial.TabIndex = 15;
+            btnVerHistorial.Text = "Ver Historial Completo";
+            btnVerHistorial.UseVisualStyleBackColor = false;
+            btnVerHistorial.Click += btnVerHistorial_Click;
+            // 
+            // dtpFechaMenu
+            // 
+            dtpFechaMenu.Location = new Point(37, 538);
+            dtpFechaMenu.Name = "dtpFechaMenu";
+            dtpFechaMenu.Size = new Size(349, 31);
+            dtpFechaMenu.TabIndex = 16;
+            // 
             // FrmMenu
             // 
             AutoScaleDimensions = new SizeF(12F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1528, 653);
+            ClientSize = new Size(1595, 837);
+            Controls.Add(dtpFechaMenu);
+            Controls.Add(btnVerHistorial);
+            Controls.Add(btnEditar);
             Controls.Add(btnEliminar);
             Controls.Add(label4);
             Controls.Add(label3);
@@ -240,5 +287,8 @@
         private Label label3;
         private Label label4;
         private Button btnEliminar;
+        private Button btnEditar;
+        private Button btnVerHistorial;
+        private DateTimePicker dtpFechaMenu;
     }
 }

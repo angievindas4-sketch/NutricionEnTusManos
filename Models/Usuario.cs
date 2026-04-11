@@ -11,8 +11,11 @@ namespace NutricionEnTusManos.Models
     {
         // 2. PROPIEDADES (Datos del Usuario)
         public string Cuenta { get; set; } = string.Empty;
-        public string Password { get; set; } = string.Empty;
-        public string Nombre { get; set; } = string.Empty;
+
+        // Propiedades corregidas para eliminar errores CS0117
+        public string Clave { get; set; } = string.Empty;
+        public string NombreCompleto { get; set; } = string.Empty;
+
         public double Peso { get; set; }
         public double Altura { get; set; }
         public int Edad { get; set; }
@@ -84,30 +87,25 @@ namespace NutricionEnTusManos.Models
 
         // === MÉTODOS PARA REPORTES Y DASHBOARD ===
 
-        // Nuevo método con lógica de estados nutricionales
         public string ObtenerEstadoCumplimiento(double kcalConsumidas)
         {
             var plan = CalcularPlanPersonalizado();
             double meta = plan.kcalFinales;
 
-            // Si está entre el 90% y el 110% de la meta
             if (kcalConsumidas >= (meta * 0.9) && kcalConsumidas <= (meta * 1.1))
             {
                 return "Logro alcanzado";
             }
-            // Si se pasó del 110%
             else if (kcalConsumidas > (meta * 1.1))
             {
                 return "Te excediste hoy";
             }
-            // Si aún no llega al 90%
             else
             {
                 return "Aún bajo la meta";
             }
         }
 
-        // Se usa para el contador mensual (solo cuenta los días exitosos)
         public bool EsMetaCumplida(double kcalConsumidas)
         {
             return ObtenerEstadoCumplimiento(kcalConsumidas) == "Logro alcanzado";

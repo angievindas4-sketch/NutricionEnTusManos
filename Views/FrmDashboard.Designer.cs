@@ -107,7 +107,7 @@
             panel1.BackColor = Color.Transparent;
             panel1.Controls.Add(lblBienvenida);
             panel1.Font = new Font("Microsoft YaHei", 16F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            panel1.Location = new Point(12, 12);
+            panel1.Location = new Point(41, 31);
             panel1.Name = "panel1";
             panel1.Size = new Size(539, 82);
             panel1.TabIndex = 7;
@@ -115,7 +115,7 @@
             // 
             // panel2
             // 
-            panel2.BackColor = Color.MistyRose;
+            panel2.BackColor = Color.LightCoral;
             panel2.Controls.Add(lblPeso);
             panel2.Controls.Add(lblAltura);
             panel2.Controls.Add(lblIMC);
@@ -128,14 +128,14 @@
             // 
             // panelMacros
             // 
-            panelMacros.BackColor = Color.MistyRose;
+            panelMacros.BackColor = Color.LightCoral;
             panelMacros.Controls.Add(lblGrasas);
             panelMacros.Controls.Add(lblCarbohidratos);
             panelMacros.Controls.Add(lblProteinas);
             panelMacros.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             panelMacros.Location = new Point(753, 52);
             panelMacros.Name = "panelMacros";
-            panelMacros.Size = new Size(379, 213);
+            panelMacros.Size = new Size(453, 213);
             panelMacros.TabIndex = 9;
             // 
             // lblGrasas
@@ -167,12 +167,12 @@
             // 
             // btnAbrirMenu
             // 
-            btnAbrirMenu.BackColor = Color.RosyBrown;
-            btnAbrirMenu.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAbrirMenu.BackColor = Color.IndianRed;
+            btnAbrirMenu.Font = new Font("Microsoft YaHei", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnAbrirMenu.ForeColor = SystemColors.ButtonHighlight;
-            btnAbrirMenu.Location = new Point(771, 519);
+            btnAbrirMenu.Location = new Point(818, 579);
             btnAbrirMenu.Name = "btnAbrirMenu";
-            btnAbrirMenu.Size = new Size(327, 102);
+            btnAbrirMenu.Size = new Size(388, 102);
             btnAbrirMenu.TabIndex = 10;
             btnAbrirMenu.Text = "Gestionar mi Menú Diario";
             btnAbrirMenu.UseVisualStyleBackColor = false;
@@ -180,12 +180,12 @@
             // 
             // panel3
             // 
-            panel3.BackColor = Color.MistyRose;
+            panel3.BackColor = Color.LightCoral;
             panel3.Controls.Add(label1);
             panel3.Controls.Add(lblKcalObjetivo);
-            panel3.Location = new Point(581, 306);
+            panel3.Location = new Point(597, 349);
             panel3.Name = "panel3";
-            panel3.Size = new Size(708, 170);
+            panel3.Size = new Size(721, 170);
             panel3.TabIndex = 11;
             // 
             // label1
@@ -214,7 +214,7 @@
             // 
             lblRecomendacion.AutoSize = true;
             lblRecomendacion.Font = new Font("Microsoft YaHei", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblRecomendacion.Location = new Point(68, 185);
+            lblRecomendacion.Location = new Point(88, 212);
             lblRecomendacion.Name = "lblRecomendacion";
             lblRecomendacion.Size = new Size(288, 27);
             lblRecomendacion.TabIndex = 12;
@@ -225,7 +225,7 @@
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(1301, 675);
+            ClientSize = new Size(1352, 723);
             Controls.Add(lblRecomendacion);
             Controls.Add(panel3);
             Controls.Add(btnAbrirMenu);

@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Windows.Forms;
+using System.Linq;
 using NutricionEnTusManos.Models;
 
 namespace NutricionEnTusManos.Services
 {
     public class FileService
     {
-        // Definición de las rutas de almacenamiento local para las entidades del sistema
         private readonly string rutaUsuarios = Path.Combine(Application.StartupPath, "Data", "usuarios.csv");
         private readonly string rutaProductos = Path.Combine(Application.StartupPath, "Data", "productos.csv");
         private readonly string rutaMenus = Path.Combine(Application.StartupPath, "Data", "menus.csv");
@@ -17,11 +17,9 @@ namespace NutricionEnTusManos.Services
         {
             try
             {
-                // Verificación y creación del directorio de datos si no existe
                 string carpeta = Path.Combine(Application.StartupPath, "Data");
                 if (!Directory.Exists(carpeta)) Directory.CreateDirectory(carpeta);
 
-                // Generación de archivos base en caso de ser la primera ejecución del software
                 if (!File.Exists(rutaUsuarios)) GenerarUsuariosIniciales();
                 if (!File.Exists(rutaProductos)) GenerarProductosIniciales();
             }
@@ -32,32 +30,49 @@ namespace NutricionEnTusManos.Services
         }
 
         // ==========================================
+        // MÉTODOS DE VALIDACIÓN (LOGIN)
+        // ==========================================
+
+        public Usuario ValidarCredenciales(string cuenta, string clave)
+        {
+            try
+            {
+                // Cargamos todos los usuarios de la base de datos local
+                List<Usuario> todosLosUsuarios = CargarUsuarios();
+
+                // Buscamos el primero que coincida con ambos datos
+                return todosLosUsuarios.FirstOrDefault(u =>
+                    u.Cuenta.Equals(cuenta, StringComparison.OrdinalIgnoreCase) &&
+                    u.Clave == clave);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al validar credenciales: " + ex.Message);
+                return null;
+            }
+        }
+
+        // ==========================================
         // MÉTODOS PARA USUARIOS
         // ==========================================
 
-        // Serializa y anexa un nuevo objeto Usuario al archivo de texto
         public void GuardarUsuario(Usuario user)
         {
             try
             {
                 bool archivoExiste = File.Exists(rutaUsuarios);
-                // Construcción de la línea en formato delimitado por comas
-                string linea = $"{user.Cuenta},{user.Password},{user.Nombre},{user.Peso},{user.Altura}," +
+
+                string linea = $"{user.Cuenta},{user.Clave},{user.NombreCompleto},{user.Peso},{user.Altura}," +
                                $"{user.Edad},{user.Sexo},{user.Objetivo},{user.Actividad},{user.TipoDieta}";
 
                 using (StreamWriter sw = new StreamWriter(rutaUsuarios, true))
                 {
-                    // Inserta el encabezado solo si el archivo se está creando por primera vez
                     if (!archivoExiste)
                     {
-                        sw.WriteLine("Cuenta,Password,Nombre,Peso,Altura,Edad,Sexo,Objetivo,Actividad,TipoDieta");
+                        sw.WriteLine("Cuenta,Clave,NombreCompleto,Peso,Altura,Edad,Sexo,Objetivo,Actividad,TipoDieta");
                     }
                     sw.WriteLine(linea);
                 }
-            }
-            catch (IOException ex)
-            {
-                MessageBox.Show("Error de acceso al archivo: Asegúrese de que el archivo CSV no esté abierto en otro programa. " + ex.Message);
             }
             catch (Exception ex)
             {
@@ -65,29 +80,26 @@ namespace NutricionEnTusManos.Services
             }
         }
 
-        // Recupera la lista completa de usuarios analizando el archivo línea por línea
         public List<Usuario> CargarUsuarios()
         {
             List<Usuario> lista = new List<Usuario>();
-
             try
             {
                 if (!File.Exists(rutaUsuarios)) return lista;
 
                 string[] lineas = File.ReadAllLines(rutaUsuarios);
-                for (int i = 1; i < lineas.Length; i++) // Se omite la cabecera (i=0)
+                for (int i = 1; i < lineas.Length; i++)
                 {
                     if (string.IsNullOrWhiteSpace(lineas[i])) continue;
                     string[] datos = lineas[i].Split(',');
 
                     if (datos.Length >= 10)
                     {
-                        // Mapeo manual de campos y conversión de tipos de datos
                         lista.Add(new Usuario
                         {
                             Cuenta = datos[0],
-                            Password = datos[1],
-                            Nombre = datos[2],
+                            Clave = datos[1],
+                            NombreCompleto = datos[2],
                             Peso = double.Parse(datos[3]),
                             Altura = double.Parse(datos[4]),
                             Edad = int.Parse(datos[5]),
@@ -110,11 +122,9 @@ namespace NutricionEnTusManos.Services
         // MÉTODOS PARA ALIMENTOS (PRODUCTOS)
         // ==========================================
 
-        // Carga el catálogo nutricional para su uso en los selectores de la interfaz
         public List<Alimento> CargarAlimentos()
         {
             List<Alimento> lista = new List<Alimento>();
-
             try
             {
                 if (!File.Exists(rutaProductos)) return lista;
@@ -151,7 +161,6 @@ namespace NutricionEnTusManos.Services
         // MÉTODOS PARA MENÚ DIARIO
         // ==========================================
 
-        // Registra una nueva entrada de consumo diario al final del historial
         public void GuardarMenu(MenuDiario menu)
         {
             try
@@ -160,7 +169,6 @@ namespace NutricionEnTusManos.Services
                 using (StreamWriter sw = new StreamWriter(rutaMenus, true))
                 {
                     if (!existe) sw.WriteLine("Usuario,Fecha,Tiempo,Alimento,Kcal,Prot,Carb,Grasa,Cant");
-
                     sw.WriteLine($"{menu.UsuarioCuenta},{menu.Fecha:yyyy-MM-dd},{menu.TiempoComida},{menu.AlimentoNombre},{menu.Calorias},{menu.Proteinas},{menu.Carbohidratos},{menu.Grasas},{menu.Cantidad}");
                 }
             }
@@ -170,12 +178,11 @@ namespace NutricionEnTusManos.Services
             }
         }
 
-        // Sobrescribe el historial completo para reflejar eliminaciones o cambios masivos
         public void GuardarTodosLosMenus(List<MenuDiario> listaCompleta)
         {
             try
             {
-                using (StreamWriter sw = new StreamWriter(rutaMenus, false)) // false indica sobreescritura
+                using (StreamWriter sw = new StreamWriter(rutaMenus, false))
                 {
                     sw.WriteLine("Usuario,Fecha,Tiempo,Alimento,Kcal,Prot,Carb,Grasa,Cant");
                     foreach (var m in listaCompleta)
@@ -190,7 +197,6 @@ namespace NutricionEnTusManos.Services
             }
         }
 
-        // Filtra y carga únicamente los consumos pertenecientes al usuario activo
         public List<MenuDiario> CargarMenusUsuario(string cuenta)
         {
             List<MenuDiario> lista = new List<MenuDiario>();
@@ -204,7 +210,7 @@ namespace NutricionEnTusManos.Services
                     if (string.IsNullOrWhiteSpace(lineas[i])) continue;
                     string[] d = lineas[i].Split(',');
 
-                    if (d[0] == cuenta) // Validación de propiedad del registro
+                    if (d[0] == cuenta)
                     {
                         lista.Add(new MenuDiario
                         {
@@ -228,13 +234,16 @@ namespace NutricionEnTusManos.Services
             return lista;
         }
 
-        // Poblado inicial de datos para pruebas y validación del sistema
+        // ==========================================
+        // GENERACIÓN INICIAL
+        // ==========================================
+
         private void GenerarUsuariosIniciales()
         {
             try
             {
-                string contenido = "Cuenta,Password,Nombre,Peso,Altura,Edad,Sexo,Objetivo,Actividad,TipoDieta\n" +
-                    "Angie,1234,Angie,88,1.58,38,Femenino,GanarMasa,Moderado,Baja en Carbohidratos";
+                string contenido = "Cuenta,Clave,NombreCompleto,Peso,Altura,Edad,Sexo,Objetivo,Actividad,TipoDieta\n" +
+                    "Angie,1234,Emilia Núñez,88,1.58,38,Femenino,GanarMasa,Moderado,Baja en Carbohidratos";
                 File.WriteAllText(rutaUsuarios, contenido);
             }
             catch { }
